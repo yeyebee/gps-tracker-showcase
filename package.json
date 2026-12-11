@@ -1,0 +1,14 @@
+{
+  "name": "gps-tracker-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline fleet and location-rights engineering showcase",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

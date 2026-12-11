@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운행과 제공 범위 · GPS Tracker</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><i aria-hidden="true"></i> GPS Tracker</div><span>차량 관제 / 공개 시연</span></header>
+<main><div class="intro"><div><h1>한 차량, 두 운전자</h1><p>단말기를 공유한 두 운전자의 기록이 제공 범위에 따라 어떻게 달라지는지 확인하세요.</p></div><div class="fixture">합성 운행 자료<br><b>2025.06.12</b></div></div>
+<section class="toolbar" aria-label="조회 조건"><div class="tabs" aria-label="조회 범위"><button id="fleet" aria-pressed="true">차량 운행 전체</button><button id="recipient" aria-pressed="false">제3자 제공 화면</button></div><label><input type="checkbox" id="withdraw"> 운전자 A 동의 철회</label></section>
+<div id="results" aria-live="polite"><section class="metrics"><article><span>화면에 표시된 운행</span><strong id="count"></strong></article><article><span>확정 운행 거리</span><strong id="distance"></strong></article><article><span>제공 가능한 운행</span><strong id="eligible"></strong></article></section>
+<div class="bodygrid"><section class="mapcard"><div class="cardhead"><h2>운행 경로</h2><span>가상 격자 지도</span></div><svg id="map" viewBox="0 0 540 260" role="img" aria-label="현재 조회 범위의 가상 운행 경로"><defs><pattern id="blocks" width="52" height="42" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="45" height="35" rx="4" fill="#deebe8"/></pattern></defs><rect width="540" height="260" fill="url(#blocks)"/><path d="M-20 75 Q 165 20 270 132 T 570 178" fill="none" stroke="#bfdfe8" stroke-width="19"/><g id="routes"></g></svg><div class="mapnote" id="mapnote"></div></section>
+<section class="logcard"><div class="cardhead"><h2>운행 목록</h2><span>한국시간</span></div><ul id="logs"></ul></section></div></div>
+<footer>거리 집계와 제공 가능 여부는 별도로 계산합니다. 모든 경로와 운행 기록은 이 시연을 위해 만들었습니다.</footer></main><script type="module" src="app.js"></script></body></html>
