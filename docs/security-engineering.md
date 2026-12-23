@@ -46,7 +46,7 @@
 
 ### 브라우저에서 권한과 결과 비교
 
-저장소 루트에서 아래 명령을 실행한 뒤 [보안 실험실](http://127.0.0.1:8000/demo/security.html)을 엽니다. 최신 브라우저에서 외부 API, 계정, DB 연결 없이 실행됩니다.
+[암복호화 시연](https://yeyebee.github.io/gps-tracker-showcase/demo/security.html)을 바로 열 수 있습니다. 로컬에서 사용하려면 저장소 루트에서 아래 명령을 실행한 뒤 [로컬 시연](http://127.0.0.1:8000/demo/security.html)을 엽니다. 최신 브라우저에서 외부 API, 계정, DB 연결 없이 실행됩니다.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1

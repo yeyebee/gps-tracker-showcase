@@ -5,21 +5,29 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>위치 필드 암호화 · GPS Tracker</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="layout.css">
   <link rel="stylesheet" href="security.css">
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="brand" href="./"><i aria-hidden="true"></i>GPS Tracker</a>
-  <nav aria-label="시연 선택"><a href="./">운행 범위</a><a aria-current="page" href="security.html">보안 실험실</a></nav>
+  <a class="brand" href="../"><img src="mark.svg" alt="" width="28" height="28">GPS Tracker</a>
+  <nav aria-label="시연 선택">
+    <a href="../">차량 관제</a>
+    <a aria-current="page" href="security.html">암복호화</a>
+  </nav>
+  <a class="repo" href="https://github.com/yeyebee/gps-tracker-showcase" referrerpolicy="no-referrer" aria-label="GitHub에서 소스 보기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>소스 코드</span>
+  </a>
 </div></header>
 <main class="wrap">
   <section class="intro">
     <div>
-      <div class="eyebrow"><span></span> FIELD ENCRYPTION</div>
       <h1>위치 필드 암호화</h1>
-      <p>같은 위치를 다시 저장하고, 조회 권한을 바꿔 결과를 비교하세요.</p>
+      <p>복호화를 누른 뒤 조회 권한을 바꿔 보세요. 같은 값도 다시 암호화하면 암호문이 달라집니다.</p>
     </div>
-    <aside><b>합성 데이터 5개</b><span>브라우저 안에서만 처리</span></aside>
+    <aside><b>합성 필드 5개</b><span>브라우저 안에서만 처리</span></aside>
   </section>
   <section class="sheet" aria-labelledby="comparison">
     <div class="top">
@@ -57,7 +65,7 @@
   </details>
   <footer>
     <p><b>시연 범위</b>　권한별 표시는 학습용입니다. 실제 접근 제어는 서버에서 수행합니다.</p>
-    <p>DB 구현과 같은 OpenPGP AES-256 시연은 <a href="postgres/roundtrip.sql">PostgreSQL 실습 파일</a>에서 확인할 수 있습니다.</p>
+    <p>DB의 OpenPGP AES-256 저장 방식은 <a href="https://github.com/yeyebee/gps-tracker-showcase/blob/main/docs/security-engineering.md">설계 문서</a>와 <a href="postgres/roundtrip.sql" download>PostgreSQL 실습 파일</a>에서 확인할 수 있습니다.</p>
   </footer>
   <noscript>이 실습은 JavaScript가 필요합니다.</noscript>
 </main>

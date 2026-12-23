@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -100 540 460">
+  <title>가상 운행 지도</title>
+  <defs>
+    <pattern id="block" patternUnits="userSpaceOnUse" width="100" height="80" x="15" y="20">
+      <rect width="100" height="80" fill="#fafbf9"/>
+      <g fill="#e7ecea" stroke="#dfe5e3" stroke-width=".6">
+        <rect x="2" y="2" width="43" height="33" rx="3"/>
+        <rect x="49" y="2" width="49" height="33" rx="3"/>
+        <rect x="2" y="39" width="26" height="39" rx="3"/>
+        <rect x="32" y="39" width="31" height="39" rx="3"/>
+        <rect x="67" y="39" width="31" height="39" rx="3"/>
+      </g>
+      <path d="M8 11h29M54 11h11v14h19M8 48h12v22M42 49h12v21H42zM75 67h14" fill="none" stroke="#dfe6e3" stroke-width="5"/>
+    </pattern>
+    <pattern id="trees" width="16" height="15" patternUnits="userSpaceOnUse">
+      <rect width="16" height="15" fill="#cfe6ce"/>
+      <circle cx="5" cy="4" r="2" fill="#c2dfc3"/>
+      <circle cx="13" cy="11" r="2.5" fill="#c3e0c5"/>
+    </pattern>
+    <path id="roads" d="M-10 180H140L212 205H580M370 -120V100L354 205V390M-10 52L50 63H580M-10 132H215V100H370M115 -120V180L140 225V390M50 63V225H140M438 205V160H504V-120M265 63V-110M-10 260L160 258L250 234H580M438 160L370 100M504 160H560M215 205V132"/>
+  </defs>
+  <rect x="0" y="-100" width="540" height="460" fill="url(#block)"/>
+  <path d="M0-100H110V42H58L30 26H0ZM221 109H274V133H221ZM376 217H431V252H370ZM0 205H40V273H0Z" fill="url(#trees)"/>
+  <rect x="274" y="17" width="68" height="38" rx="5" fill="#cde5ce"/>
+  <path d="M283 36Q283 24 295 24H320Q332 24 332 36T320 48H295Q283 48 283 36Z" fill="none" stroke="white" stroke-width="3"/>
+  <g fill="none">
+    <path d="M-20 108C72 97 97 26 181 43S276 206 372 183S468 109 570 138" stroke="#b6dfe8" stroke-width="22"/>
+    <path d="M-20 108C72 97 97 26 181 43S276 206 372 183S468 109 570 138" stroke="#c9e9ef" stroke-width="18"/>
+    <use href="#roads" stroke="#d0dad8" stroke-width="10"/>
+    <use href="#roads" stroke="white" stroke-width="8"/>
+  </g>
+</svg>

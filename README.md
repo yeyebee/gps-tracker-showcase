@@ -1,14 +1,20 @@
 # GPS Tracker | 차량 관제와 운전자 위치정보 보호
 
+[차량 관제 실행](https://yeyebee.github.io/gps-tracker-showcase/)　·　[암복호화 실행](https://yeyebee.github.io/gps-tracker-showcase/demo/security.html)　·　[검증 기록](docs/verification.md)
+
 ESP32-C3 단말기가 LTE-M으로 보낸 위치를 Rust 서버에서 운행으로 묶어 지도와 운행기록부로 제공합니다. 차량 한 대를 여러 사람이 번갈아 운전하면, 차의 이동 경로와 제3자가 볼 수 있는 경로는 달라집니다. 이 프로젝트는 **그 시간에 누가 운전했고, 누구에게 어느 구간까지 제공할 수 있는지**를 제품 전체에 반영했습니다.
 
 ![한 차량을 공유한 두 운전자의 합성 운행 3건. 종료된 운행은 총 5km이고, 제공 가능한 운행은 1건이다.](media/fleet.png)
 
 ## 직접 비교해 보기
 
-위 그림은 공개용 가상 차량을 브라우저에서 실행해 캡처한 화면입니다. **차량 운행 전체**에는 종료된 운행 두 건과 종료 신호가 없는 한 건이 보입니다. **제3자 제공 화면**으로 바꾸면 운전자 A가 확인한 3.2km만 남습니다. **운전자 A 동의 철회**를 선택하면 경로와 누적 거리도 함께 사라집니다. [제공 화면 캡처](media/recipient.png) · [모바일 화면 캡처](media/mobile.png)
+1. **전체 운행**에서 운행 기록을 한 건 고르고 **재생**을 누릅니다. 지도 위 차량의 위치와 시각이 함께 바뀝니다. 종료 신호가 없는 운행은 거리 합계에서 빠지고, 재생 중 시각 대신 진행률을 표시합니다.
+2. **제3자 제공**을 선택하면 운전자 배정과 동의, 종료 시각이 확인된 3.2km만 남습니다.
+3. **운전자 A 동의 철회**를 선택하면 경로와 거리도 사라집니다. **현재 조회 결과**를 펼치면 각 단계의 JSON을 비교할 수 있습니다.
 
-저장소 루트에서 아래 명령을 실행하고 브라우저에서 [로컬 시연 열기](http://127.0.0.1:8000/demo/)를 선택하세요. Python 표준 라이브러리만 사용합니다. 단말기, 지도 API 키, 회원가입 없이 작동합니다.
+[제공 화면 캡처](media/recipient.png) · [모바일 화면 캡처](media/mobile.png)
+
+두 화면은 합성 데이터로 작동합니다. 저장소를 내려받아 로컬에서 사용하려면 루트에서 다음 명령을 실행하고 [차량 관제](http://127.0.0.1:8000/) 또는 [암복호화](http://127.0.0.1:8000/demo/security.html)를 엽니다.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
@@ -23,7 +29,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | 직접 확인할 내용 | 실행하거나 읽을 곳 |
 | --- | --- |
 | 수신 위도 `12.34•••` → 평문 열 `NULL` · 암호문 `wy4ECQMCHcrRjx…fXU7Br5V8=` → 복호화 후 원본 일치 | [DB 저장 전후 비교](docs/security-engineering.md#db-저장-전후) · [PostgreSQL 실습](demo/postgres/roundtrip.sql) |
-| 조회 권한에 따른 결과, 같은 위치 재저장, 다른 행으로 옮긴 암호문 거부 | [브라우저 화면](media/security.png) · [로컬 보안 실험실 열기](http://127.0.0.1:8000/demo/security.html) |
+| 조회 권한에 따른 결과, 같은 위치 재저장, 다른 행으로 옮긴 암호문 거부 | [브라우저 화면](media/security.png) · [암복호화 실행](https://yeyebee.github.io/gps-tracker-showcase/demo/security.html) |
 | 최근 위치, 지점, 운행 정정, 영수증, 분 단위 집계와 주소 캐시 | [23개 테이블·55개 필드 전체 목록](docs/security-engineering.md#전체-보호-범위) |
 
 두 실습 모두 합성 자료를 사용합니다. PostgreSQL 실습은 OpenPGP AES-256으로 필드를 저장하고, 브라우저 실험실은 Web Crypto의 AES-256-GCM으로 조회 결과를 비교합니다. [설계와 실행 방법](docs/security-engineering.md)
