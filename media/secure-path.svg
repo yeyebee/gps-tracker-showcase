@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="526" viewBox="0 0 1200 526" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">위치 보고와 조회의 암호화 경로</title>
+  <desc id="desc">단말기는 개별 키로 보고를 인증하고 HTTPS로 보낸다. 수집 API가 인증과 순서를 검증하고 데이터베이스가 필드를 암호화한다. 조회 API는 권한과 동의 구간을 확인한 뒤 복호화한 결과를 HTTPS로 반환한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse">
+      <path fill="#087767" d="M0 0 6 3 0 6Z"/>
+    </marker>
+    <style>
+      text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:17px;fill:#415e65}
+      .title{font-size:27px;font-weight:700;fill:#14373c}
+      .head{font-size:22px;font-weight:700;fill:#14373c}
+      .label{font-size:16px;font-weight:700;fill:#046b5c}
+      .box{fill:white;stroke:#c6dcd6;stroke-width:1.5}
+      .link{stroke:#087767;stroke-width:2.3;fill:none;marker-end:url(#arrow)}
+      .return{stroke-dasharray:6 5}
+      .secure{fill:#e0f5eb;stroke:#a1d8c7;stroke-width:1.5}
+      .bright{fill:white}
+      .mint{fill:#97efd0}
+    </style>
+  </defs>
+  <rect width="1200" height="526" rx="20" fill="#f1f7f5"/>
+  <text x="32" y="48" class="title">위치 한 건이 저장되고 다시 보이기까지</text>
+  <path d="M862 39h46" class="link"/><text x="919" y="45">요청</text>
+  <path d="M995 39h46" class="link return"/><text x="1052" y="45">응답</text>
+  <g transform="translate(32 80)">
+    <rect class="box" width="228" height="154" rx="14"/>
+    <text x="20" y="33" class="label">01　위치 보고</text>
+    <text x="20" y="68" class="head">GNSS 단말기</text>
+    <text x="20" y="103">개별 키와 카운터</text>
+    <text x="20" y="130">HMAC-SHA256</text>
+  </g>
+  <g transform="translate(316 80)">
+    <rect class="secure" width="230" height="154" rx="14"/>
+    <text x="20" y="33" class="label">LTE-M · HTTPS</text>
+    <text x="20" y="68" class="head">TLS 1.2</text>
+    <text x="20" y="103">서버 인증서 검증</text>
+    <text x="20" y="130">보고 본문 암호화</text>
+  </g>
+  <g transform="translate(602 80)">
+    <rect class="box" width="258" height="154" rx="14"/>
+    <text x="20" y="33" class="label">수집 API</text>
+    <text x="20" y="68" class="head">단말기 인증</text>
+    <text x="20" y="103">등록 여부 · 메시지 검증</text>
+    <text x="20" y="130">동일 카운터 재사용 차단</text>
+  </g>
+  <g transform="translate(32 268)">
+    <rect class="box" width="228" height="154" rx="14"/>
+    <text x="20" y="33" class="label">02　위치 조회</text>
+    <text x="20" y="68" class="head">앱 · 웹</text>
+    <text x="20" y="103">로그인 후 조회</text>
+    <text x="20" y="130">허용 구간만 표시</text>
+  </g>
+  <g transform="translate(316 268)">
+    <rect class="secure" width="230" height="154" rx="14"/>
+    <text x="20" y="33" class="label">인터넷 · HTTPS</text>
+    <text x="20" y="68" class="head">TLS</text>
+    <text x="20" y="103">조회 요청 암호화</text>
+    <text x="20" y="130">결과 전송 구간 보호</text>
+  </g>
+  <g transform="translate(602 268)">
+    <rect class="box" width="258" height="154" rx="14"/>
+    <text x="20" y="33" class="label">조회 API</text>
+    <text x="20" y="68" class="head">제공 범위 확인</text>
+    <text x="20" y="103">계정 권한 · 배정 기간</text>
+    <text x="20" y="130">동의 · 철회 · 중지 상태</text>
+  </g>
+  <g transform="translate(916 80)">
+    <rect fill="#14373c" width="252" height="342" rx="14"/>
+    <text x="22" y="33" class="label mint">PostgreSQL</text>
+    <text x="22" y="68" class="head bright">필드 암호화</text>
+    <text x="22" y="103" class="bright">OpenPGP · AES-256</text>
+    <text x="22" y="130" class="bright">평문 열은 NULL</text>
+    <path stroke="#4b6c6e" d="M22 171H230"/>
+    <text x="22" y="221" class="label mint">조회 시 복호화</text>
+    <text x="22" y="256" class="head bright">저장 위치 대조</text>
+    <text x="22" y="291" class="bright">테이블 · 행 · 열 확인</text>
+    <text x="22" y="318" class="bright">일치한 값만 반환</text>
+  </g>
+  <g class="link">
+    <path d="M260 143h48"/><path d="M546 143h48"/><path d="M860 143h48"/>
+    <path d="M260 331h48"/><path d="M546 331h48"/><path d="M860 331h48"/>
+    <g class="return">
+      <path d="M316 175h-48"/><path d="M602 175h-48"/><path d="M916 175h-48"/>
+      <path d="M316 363h-48"/><path d="M602 363h-48"/><path d="M916 363h-48"/>
+    </g>
+  </g>
+  <path stroke="#cbded9" d="M32 451H1168"/>
+  <circle cx="42" cy="487" r="5" fill="#be5948"/>
+  <text x="60" y="493">인증서·메시지 검증 실패 시 새 위치를 저장하지 않습니다.</text>
+  <circle cx="615" cy="487" r="5" fill="#be5948"/>
+  <text x="633" y="493">조회 권한이 없으면 위치를 반환하지 않습니다.</text>
+</svg>

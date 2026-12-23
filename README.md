@@ -14,6 +14,20 @@ ESP32-C3 단말기가 LTE-M으로 보낸 위치를 Rust 서버에서 운행으�
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
+## 보안 엔지니어링
+
+**단말기가 보낸 좌표가 DB에 어떻게 남고, 누가 다시 볼 수 있을까요?** 단말기별 메시지 인증부터 전송 암호화, DB 필드 암호화, 조회 권한 확인까지 두 경로로 정리했습니다.
+
+![단말기에서 수집 API로 보내는 위치 보고와 앱에서 조회 API로 보내는 요청의 암호화 경로](media/secure-path.svg)
+
+| 직접 확인할 내용 | 실행하거나 읽을 곳 |
+| --- | --- |
+| 수신 위도 `12.34•••` → 평문 열 `NULL` · 암호문 `wy4ECQMCHcrRjx…fXU7Br5V8=` → 복호화 후 원본 일치 | [DB 저장 전후 비교](docs/security-engineering.md#db-저장-전후) · [PostgreSQL 실습](demo/postgres/roundtrip.sql) |
+| 조회 권한에 따른 결과, 같은 위치 재저장, 다른 행으로 옮긴 암호문 거부 | [브라우저 화면](media/security.png) · [로컬 보안 실험실 열기](http://127.0.0.1:8000/demo/security.html) |
+| 최근 위치, 지점, 운행 정정, 영수증, 분 단위 집계와 주소 캐시 | [23개 테이블·55개 필드 전체 목록](docs/security-engineering.md#전체-보호-범위) |
+
+두 실습 모두 합성 자료를 사용합니다. PostgreSQL 실습은 OpenPGP AES-256으로 필드를 저장하고, 브라우저 실험실은 Web Crypto의 AES-256-GCM으로 조회 결과를 비교합니다. [설계와 실행 방법](docs/security-engineering.md)
+
 ## 제품에서 다룬 문제
 
 | 영역 | 구현과 판단 기준 | 자세히 보기 |
@@ -38,6 +52,7 @@ python -m http.server 8000 --bind 127.0.0.1
 | --- | --- |
 | [src/domain](src/domain) | 제품에서 선별한 JavaScript 모듈 43개. 월간 합계, 계기판, PDF 문서 정의, 예약 시간, 화물 배차·정산 등을 포함 |
 | [src/firmware](src/firmware) · [src/server](src/server) | 실제 GNSS 수신부를 사용하는 ESP32-C3 Arduino 스케치, C++ 측위 품질 판정, Rust 거리·지오펜스 상태 전이 |
+| [src/security](src/security) · [demo/postgres](demo/postgres) | 합성 필드의 암복호화, 저장 위치 검증, 권한별 표시 |
 | [src/rights](src/rights) | Python·SQLite로 재구성한 귀속·철회·중복 통보 처리 예제 |
 | [demo](demo) · [tests](tests) | 합성 데이터로 작동하는 화면과 제품 규칙의 경계값 테스트 |
 

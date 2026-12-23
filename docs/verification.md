@@ -15,7 +15,7 @@
 
 ## 공개 패키지에서 재현하기
 
-JavaScript와 Python에는 외부 패키지가 필요하지 않습니다. 아래는 저장소 루트 기준입니다. 마지막 두 줄은 C++17 컴파일러와 Rust 컴파일러가 설치된 Linux 또는 WSL용입니다.
+Node.js 22 이상과 Python 표준 라이브러리로 기본 테스트를 실행합니다. PostgreSQL 실습은 [별도 명령](security-engineering.md#postgresql로-실제-저장-방식-확인)으로 실행합니다. 아래는 저장소 루트 기준입니다. 마지막 두 줄은 C++17 컴파일러와 Rust 컴파일러가 설치된 Linux 또는 WSL용입니다.
 
 ```sh
 node --test
@@ -27,7 +27,9 @@ rustc --edition=2021 --test tests/geofence.rs -o /tmp/fixture-geofence && /tmp/f
 | 재현 항목 | 관찰할 수 있는 것 |
 | --- | --- |
 | 웹 시연 | 전체 운행 3건·5km → 제공 1건·3.2km → 철회 후 0건. 없는 거리는 ‘—’ |
-| JavaScript | 43개 모듈 로딩, 확정 거리, 계기판 미입력, 속도 미확인, 자정 예약, 범위 안내 |
+| [브라우저 보안 실험실](security-engineering.md#직접-실행하기) | AES-GCM 왕복, 권한별 표시, 재암호화와 다른 행에서의 거부. Chrome에서 화면 너비 320~1280px 11종 확인 |
+| [PostgreSQL 실습](security-engineering.md#postgresql로-실제-저장-방식-확인) | 격리된 PostgreSQL 16과 pgcrypto에서 합성 필드 5개 왕복 일치, 평문 열 NULL, 재저장, 다른 행·열 거부와 롤백 확인 |
+| JavaScript | 43개 모듈 로딩, 확정 거리, 계기판 미입력, 속도 미확인, 자정 예약, 범위 안내, 필드 소속 불일치와 변조 거부 |
 | SQLite | 귀속 변경 시각, 미확인·중복 귀속, 수신자 권한, 철회 직후 재조회, 재시도와 롤백 |
 | C++ · Rust | 위성 수·좌표 나이·HDOP 경계와, 지점 경계 흔들림에 따른 중복 방문 방지 |
 
